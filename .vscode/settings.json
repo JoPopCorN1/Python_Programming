@@ -1,7 +1,9 @@
 {
+    "python.defaultInterpreterPath": "C:\\Users\\jopop\\AppData\\Local\\Python\\pythoncore-3.13-64\\python.exe",
     "[python]": {
     "editor.defaultFormatter": "ms-python.black-formatter",
     "editor.formatOnSave": true
   },
-  "code-runner.saveAllFilesBeforeRun": true
+  "code-runner.saveAllFilesBeforeRun": true,
+  "python.terminal.useEnvFile": true
 }
