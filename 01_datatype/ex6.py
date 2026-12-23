@@ -22,17 +22,16 @@ print(b)
 b = a.upper()
 
 print(a, b)
-print(id(a), id(b))
+print(id(a), id(b)) # 다름
 print(a is b)                       # 같은 객체인가?
 
 # 문자열 연결 시 + 연산도 새로운 문자열 객체를 만듦
 a = "Hello"
 print(id(a))
-a += " Python"
+a += " Python"     # 위 a와는 다른 id를 지닌 변수
 print(id(a))
 
 # 문자열 vs 리스트 실행 시간 테스트
-from re import S
 import time
 
 my_str = ""
@@ -50,7 +49,7 @@ my_list = []
 
 start = time.time()
 for i in range(100000):
-    my_list.append(str(i))          # 동일 리스트 객체에 append
+    my_list.append(str(i))          # 동일 리스트 객체에 append  => list > str (speedwise)
 
 s = "".join(my_list)
 end = time.time()
@@ -70,19 +69,19 @@ for ch in s:
 print()
 
 # Iterator에 의해 반복 처리
-it = iter(s)                        # 문자열(Iterable)에 iter()를 호출하면 Iterator 객체가 생성됨
+it = iter(s)                        # 문자열(Iterable)에 iter()를 호출하면 Iterator 객체가 생성됨 it => Iterator 객체
 print(next(it))                     # 인덱스 0을 반환하고, 다음 위치(인덱스 1)로 이동
 print(next(it))                     # 인덱스 1을 반환하고, 다음 위치(인덱스 2)로 이동
 
 # 같은 Iterable 데이터 타입인 리스트로 변환 가능
-print(list(s))
+print(list(s)) # 각 문자마다 한 리스트의 속성으로
 
 # 문자열 언패킹도 가능
 a, b, c, d, e, f = s
 print(a, b, c, d, e, f)
 
 # 확장 언패킹
-a, *b, c = s
+a, *b, c = s  # *변수는 하나만 있을 수 있음
 print(a, b, c)
 
 # =========================================================
@@ -96,7 +95,7 @@ print(a[0])                         # P 출력
 print(type(a[0]))                   # 타입은?
 print(a[len(a) - 1])                # n 출력
 print(a[-1])                        # n 출력 -> 인덱싱 할 때마다 새로운 문자열이 생성됨
-print(id(a[0]), id(a[0]))           # 같은 문자열이면 패싱항 (다른 타입도 마찬가지)
+print(id(a[0]), id(a[0]))           # 같은 문자열이면 패싱항 (다른 타입도 마찬가지) => 같은 아이디를 지님
 
 # 슬라이싱 (start:end-1:step)
 print(a[0:2])                       # Py 출력
@@ -109,11 +108,11 @@ print(a[0:6:1])                     # Python 출력
 print(a[::2])                       # Pto 출력 (2칸씩)
 
 print(a[::-1])                      # nohtyP 출력 (step이 음수이면 처음까지, 0번 인덱스 포함)
-print(a[0:5:-1])                    # 출력 안됨 (step이 음수이면 start가 end보다 커야 함)
+print(a[0:5:-1])                    # 출력 안됨 (step이 음수이면 start가 end보다 커야 함) => but 에러 안나고 빈 문자열 출력
 print(a[5:1:-1])                    # noht 출력
 
 # 인덱싱과 슬라이싱 차이
-# print(a[100])                     # IndexError
+# print(a[100])                     # IndexError => a[] 와 a[:]는 다른 기술
 
 print(a[2:100])                     # thon 출력
 print(a[100:200])                   # 빈 문자열

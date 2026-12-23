@@ -31,8 +31,8 @@ print(a^b)
 x = {1, 2}
 y = {1, 2, 3, 4}
 
-print(x.issubset(y))            # 부분집합
-print(y.issuperset(x))          # 상위집합
+print(x.issubset(y))            # 부분집합 불리언 형태로
+print(y.issuperset(x))          # 상위집합 //
 
 
 # ===========================================================

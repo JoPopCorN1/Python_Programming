@@ -19,14 +19,14 @@ print(d)
 
 # 키로 값 가져오기
 print(d["name"])
-# print(d["phone"])
+# print(d["phone"]) # keyerror
 
 # 에러가 안나게 하려면?
 if "phone" in d:
-    print(d["phone"])
+    print(d["phone"]) # default = None
 
-print(d.get("phone"))
-print(d.get("phone", "전화없음"))
+print(d.get("phone"))  # 에러 안남
+print(d.get("phone", "전화없음"))  # (key, default)
 
 # ===========================================================
 # 1. 딕셔너리는 mutable하다. (변경 가능)
@@ -41,7 +41,7 @@ print(d)
 del d["phone"]
 print(d)
 
-print(d.pop("age"))
+print(d.pop("age"))  # 그 key의 value 값을 출력하고 그 키를 삭제함
 print(d)
 
 # ===========================================================
@@ -49,21 +49,21 @@ print(d)
 # ===========================================================
 
 # 딕셔너리 순회
-for key in d:
-    print(key,d[key])
+for key in d:  # 키를 순환
+    print(key, d[key])
 
 for value in d.values():
     print(value)
 
-for key,value in d.items():
-    print(key,value)
+for key, value in d.items():
+    print(key, value)
 
 
 # ===========================================================
 # 3. 딕셔너리는 sequence 객체가 아니다. (인덱싱, 슬라이싱 불가)
 # ===========================================================
 
-d[0]="1502"
+d[0] = "1502"
 print(d)
 
 
@@ -73,17 +73,17 @@ print(d)
 
 d = {"kor": 90, "mat": 85, "eng": 80}
 
-d["kor"]=100            # update
+d["kor"] = 100  # update
 print(d)
 
-d["sci"]=80             # insert
+d["sci"] = 80  # insert
 print(d)
 
-d[3.14]=100
+d[3.14] = 100
 print(d)
 
 # d[[1,2]]=100
-d[(1,2)]=100
+d[(1, 2)] = 100
 # d[{"key":"value"}]=100
 print(d)
 
@@ -107,8 +107,8 @@ print(d)
 
 print(hash(123))
 print(hash("123"))
-print(hash((1,2)))
-print(hash((1,2)))
+print(hash((1, 2)))  # 튜플은 불변
+print(hash((1, 2)))
 # print(hash([1,2]))
 
 
@@ -120,8 +120,8 @@ d = {"kor": 90, "mat": 85, "eng": 80}
 
 print(len(d))
 print(sum(d.values()))
-print(min(d),min(d.values()))
-print(max(d),max(d.values()))
+print(min(d), min(d.values()))
+print(max(d), max(d.values()))
 
 # 키 기준으로 정렬
 print(sorted(d))
@@ -131,21 +131,22 @@ print(dict(sorted(d.items())))
 def key(x):
     return x[1]
 
-print(dict(sorted(d.items(),key=key)))
-print(dict(sorted(d.items(),key=key,reverse=True)))
+
+print(dict(sorted(d.items(), key=key))) #여기서 key 는  함수 "호출"이 아니라 함수 "전달"
+print(dict(sorted(d.items(), key=key, reverse=True)))
 
 # 정렬 기준 설정하기
 # lambda: 이름 없는(익명) 한 줄짜리 함수를 만듦
 # lambda 매개변수1, 매개변수2, ... : 표현식
-print(dict(sorted(d.items(),key=lambda x:x[1])))
+print(dict(sorted(d.items(), key=lambda x: x[1])))
 
 
 # 딕셔너리 합치기
 d2 = {"sci": 95, "prog": 100}
-# print(d+d2)
+# print(d+d2) # 안됌
 
 # 딕셔너리 반복하기
-# print(d*2)
+# print(d*2) # 안됌
 
 # 멤버십 연산자
 print("kor" in d)

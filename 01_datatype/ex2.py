@@ -32,7 +32,7 @@ print(sys.float_info.max)
 print(-sys.float_info.min)
 print(-sys.float_info.max)
 a = 1.7e308
-b = 1.8e308
+b = 1.8e308 # inf
 print(a, b)
 # 실수의 오차
 print(0.1 + 0.2 == 0.3)

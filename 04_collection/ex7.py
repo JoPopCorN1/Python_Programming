@@ -10,7 +10,7 @@
 # ===========================================================
 
 # 집합 생성
-# a={}
+# a={} # dict
 a=set()
 print(type(a))
 
@@ -24,7 +24,7 @@ print(b)
 # 1. 집합은 mutable하다. (변경 가능)
 # ===========================================================
 
-a.update({3,4})
+a.update({3,4}) # upsert
 print(a)
 
 a.remove(3)
@@ -61,7 +61,7 @@ print(len(s))
 print(sum(s))
 print(min(s))
 print(max(s))
-print(sorted(s))
+print(sorted(s)) #list
 
 
 # 집합 합치기
@@ -70,7 +70,7 @@ s2={40,50}
 print(s.union(s2))  # update 메소드와 동일한 결과, union은 원본을 건들지 않음
 
 # 집합 반복하기
-# print(s*2)
+# print(s*2) # 안됨
 
 # 멤버십 연산자
 print(10 in s)

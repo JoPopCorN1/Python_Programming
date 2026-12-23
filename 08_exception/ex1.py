@@ -35,8 +35,8 @@
 #              예외가 발생할 수 있는 코드
 #          except:
 #              예외가 발생했을 때 실행할 코드
-#  - (  ) 블록에서 예외가 발생하면 나머지 코드는 건너뛰고
-#    (  ) 블록으로 이동한다.
+#  - ( try ) 블록에서 예외가 발생하면 나머지 코드는 건너뛰고
+#    ( except ) 블록으로 이동한다.
 #  - 예외가 발생하지 않으면 except 블록은 실행되지 않는다.
 # ===========================================================
 
@@ -70,7 +70,7 @@ try:
     num = int(input("숫자 => "))        # 예외 발생 가능한 코드
     result = 10 / num
 except ValueError as e:
-    print("숫자를 입력하세요.")
+    print("숫자를 입력하세요.") #num = int(input("숫자 => ")) 여기서 error 나서 valueerror임
     print(e)
 except ZeroDivisionError as e:
     print("0으로 나눌 수 없습니다.")
@@ -90,15 +90,15 @@ finally:
 def check_age(age):
     try:
         if age < 0:
-            raise ValueError("나이는 음수일 수 없습니다.")
+            raise ValueError("나이는 음수일 수 없습니다.") #원래 라면 error가 안 나지만, 때로는 error가 필요할 수 있음 + 여기서 error의 종류가 결정남
         print("나이 출력: ", age)
     except ValueError as e:
-        print(e)
-        raise
+        print(e) # 여기서 e가 위에서 valueerror에 전달했던 값임
+        raise # 함수에서 난 에러를 호출한 곳으로 전달함 (똑같이 valueerror로)
 
 try:
     check_age(-10)
-except ValueError as e:
+except ValueError as e: #위 함수에서 보낸 오류를 캐치함 (유형 맞추기)
     print(e)
 
 # =========================================================
@@ -115,7 +115,7 @@ def calc(a, op, b):
     try:
         a,b=int(a),int(b)
     except ValueError:
-        raise ValueError("숫자를 입력하세요.")
+        raise ValueError("숫자를 입력하세요.") #아래 valueerror와 구분하기 위해 미리 이 valueerror를 걸러냄
     if op=="+":
         return a+b
     elif op=="-":
@@ -127,7 +127,7 @@ def calc(a, op, b):
             raise ZeroDivisionError("0으로 나눌 수 없습니다.")
         return a/b
     else:
-        raise ValueError(f"지원하지 않는 연산자({op})입니다.")
+        raise ValueError(f"지원하지 않는 연산자({op})입니다.") # 이 valueerror와 위 valueerror는 다른 종류임 (설명이)
 
 
 # 2️⃣ 계산기 함수 호출 시 예외 처리하기
@@ -140,11 +140,11 @@ def calc(a, op, b):
 for data in [("10", "+", "5"), ("10", "/", "0"), ("10", "%", "3"), ("ten", "+", "3")]:
     try:
         print(calc(*data))
-    except (ValueError,ZeroDivisionError) as e:
+    except (ValueError,ZeroDivisionError) as e: #두개의 error를 동시에 받을 수 있음 or 그냥 Exception도 가능
         print("에러:",e)
 
 try:
     for data in [("10", "+", "5"), ("10", "/", "0"), ("10", "%", "3"), ("ten", "+", "3")]:
-        print(calc(*data))
+        print(calc(*data)) #여기에는 try안에 for가 있으므로 오류나는 경우가 있으면 뒤에 경우 실행 못함
 except (ValueError,ZeroDivisionError) as e:
     print("에러:",e)

@@ -149,7 +149,7 @@ d2.introduce()
 
 class Dog:
     species="개"                    # 글래스 변수 (모든 Dog객체가 공유)
-    count=0
+    count=0                         # 변경 사항이 반영 됨
 
     def __init__(self,name,age):
         self.name=name              # 인스턴스 변수
@@ -173,7 +173,7 @@ print(d1.species,d2.species)
 # 클래스 변수를 바꾼 경우 아래 결과는?
 Dog.species="강아지"
 
-print(d1.species,d2.species)
+print(d1.species,d2.species) # 다 바뀜
 
 
 # 주의) 객체를 사용하여 클래스 변수의 값을 변경한다면?
@@ -181,7 +181,7 @@ print(d1.species,d2.species)
 # -> 클래스 변수는 클래스명.변수명으로 사용하기
 d1.species="멍멍이"
 
-print(d1.species,d2.species)
+print(d1.species,d2.species) # d1만 바뀐 대로 바뀜 but! 그건 클래스 변수가 바뀐게 아니라 d1고유의 인스턴스 변수가 생긴 캐이스
 print(Dog.species)
 
 # Dog 클래스로 만든 전체 객체 수 세기

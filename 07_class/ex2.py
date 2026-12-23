@@ -95,7 +95,7 @@ print(issubclass(Dog,Animal))
 print(issubclass(Cat,Animal))
 
 # 부모 클래스 확인
-print(Dog.__bases__)
+print(Dog.__bases__) # __bases__ : 바로 상위 클래스
 
 print(Animal.__bases__)
 
@@ -116,7 +116,7 @@ class Dog(Animal):
         self.breed=breed
 
 d=Dog("멍멍이",3,"푸들")
-# print(d.name,d.age,d.breed)
+# print(d.name,d.age,d.breed)  #error
 
 # super()로 부모의 생성자 호출하기
 class Dog(Animal):
@@ -183,7 +183,7 @@ class Dog(Animal):
 Dog("멍멍이",5,"푸들").show_info()
 
 # 메소드 탐색 순서 : 객체 자신의 클래스 → 부모 클래스 → 그 위 부모 → ... → object
-print(Dog.mro())
+print(Dog.mro()) #mro: 그 클래스 부터 object까지 상속 순서 리스트로
 
 
 # =========================================================

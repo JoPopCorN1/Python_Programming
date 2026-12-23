@@ -10,7 +10,7 @@
 # ===========================================================
 
 # 튜플 생성
-a=()
+a=() # (), (a,) = 튜플 / (a) = 정수 => 언팩킹으로 이해함
 b=tuple()
 print(type(a),type(b))
 
@@ -31,7 +31,7 @@ print(type(a),type(b))
 # t[0]=10                           # __setitem__ does not exist
 
 t=(1,[2,3])
-t[1].append(4)
+t[1].append(4) # 전체적 요소를 추가하는 건 아님!
 print(t)
 
 # ===========================================================
@@ -73,12 +73,12 @@ print(t)
 # ===========================================================
 
 a = (3, 4, 1, 5, 2)
-
+# sort 없음
 print(len(a))
 print(sum(a))
 print(max(a))
 print(min(a))
-b=sorted(a)
+b=sorted(a) # 리스트 return 함
 print(b)
 b=sorted(a,reverse=True)
 print(b)

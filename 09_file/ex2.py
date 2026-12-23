@@ -13,13 +13,13 @@ import json
 #  - 배열(Array) : [ ]로 표현하고, 순서가 있는 값의 목록을 저장 (예) ["사과", "바나나", "키위"]
 #
 #  [작성규칙]
-#  - 키는 반드시 큰따옴표(")로 감싸기 (작은 따옴표는 안됨)
+#  - 키는 반드시 큰따옴표(")로 감싸기 (작은 따옴표는 안됨) 중요!!!
 #  - 마지막 항목 뒤에는 콤마(,)를 붙이면 안됨
 #  - 주석 작성 불가
 #
-#  [json 모듈 함수]
+#  [json 모듈 함수] <함수명>s=object, <함수명>=file
 #  1) 직렬화
-#  - dumps(객체) : 파이썬 ( 객체 ) -> JSON 형식 ( 문자열 ) (s는 string)
+#  - dumps(객체) : 파이썬 ( 객체 ) -> JSON 형식 ( 문자열 ) (s는 string) 복수 아님 ㅋ
 #  - dump(객체, f) : 파이썬 ( 객체 ) -> JSON 형식 ( 파일 )
 #
 #  2) 역직렬화
@@ -44,12 +44,12 @@ data = {
 }
 
 # 직렬화) 파이썬 객체 -> JSON 형식 문자열
-json_str = json.dumps(data, ensure_ascii=False, indent=4)
-print(json_str, type(json_str))
+json_str = json.dumps(data, ensure_ascii=False, indent=4) #indent는 들여쓰기 길이
+print(json_str, type(json_str)) # str
 
 # 역직렬화) JSON 형식 문자열 -> 파이썬 객체
 parsed = json.loads(json_str)
-print(parsed,type(parsed))
+print(parsed,type(parsed)) #dict
 print(parsed["scores"][0])                      # 100 출력
 print(parsed["subjects"][1])                      # 컴구 출력
 
@@ -74,7 +74,7 @@ try:
 except FileNotFoundError:
     print("파일을 찾을 수 없습니다.")
 
-print(score,type(score))
+print(score,type(score)) # dict
 
 
 # ===========================================================
@@ -91,4 +91,4 @@ print(json_str)
 
 # 역직렬화) JSON 형식 문자열 -> 파이썬 객체
 parsed = json.loads(json_str)
-print(parsed)
+print(parsed,type(parsed))

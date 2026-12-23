@@ -2,12 +2,12 @@
 # while문
 # 1~10 까지 반복 출력
 i=1
-while i<=10:
+while i<=10: # 언제 나오는지 항상 조심
     print(i)
     i+=1
     if i==6:
         break
-else:
+else: # 조건에 만족하지 않아 탈출하면 출력 => 위 경우 10이 넘기 전 탈출해서 출력 안됌
     print("End")
 # with while ~ else
 nums=[1,3,5,7,9]
@@ -41,5 +41,7 @@ while i<=10:
     i+=1
     if i%2==1:
         continue
+    print(i,end=" ")
     tot+=i
+print()
 print(f"sum: {tot}")

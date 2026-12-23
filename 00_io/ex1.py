@@ -10,7 +10,7 @@ a=int(input())
 print(a,type(a))
 # 실수 입력
 a=float(input())
-print(a,type())
+print(a,type(a))
 # 정수 2개 입력
 a=int(input())
 b=int(input())

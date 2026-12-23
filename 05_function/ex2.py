@@ -49,7 +49,7 @@ swap2(num)                      # [1,2]
 print(num)                      # [2,1]
 
 def assign(num):                # [2,1]
-    num=[10]
+    num=[10]                    # 위 처럼 =으로 재 할당 하면 이제 이건 원본과 연결이 아닌게 됨
     print(num)
 
 assign(num)                     # [2,1]

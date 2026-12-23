@@ -13,13 +13,13 @@ elif score >= 70:
     print("C")
 else:
     print("D")
-grade = "A"
-match grade:
+grade = "t"
+match grade:  # C의 case swich 문 but fall through 없음
     case "A":
         print("우수")
     case "B":
         print("잘함")
-    case "C" | "D":
+    case "C" | "D":  # => | (or) 를 이용하여 여러게의 case를 하나로 묶을 수 있음
         print("보통")
-    case _:
+    case _:             # _로 나머지 처리 (c의 default)
         print("알 수 없음")

@@ -3,8 +3,8 @@
 import os
 
 # 이 파일이 있는 폴더 기준으로 경로 만들기
-print(__file__)
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+print(__file__) #이 파일의 절대 경로
+BASE_DIR = os.path.dirname(os.path.abspath(__file__)) # 해석: 이 파일의 절대 경로를 받아서 dirname으로 그 경로가 있는 폴더의 경로를 얻음
 print(BASE_DIR)
 
 FILE_PATH = os.path.join(BASE_DIR, "test.txt")
@@ -31,7 +31,7 @@ print(FILE_PATH)
 #  - write()는 줄바꿈을 자동으로 해주지 않으므로 ( \n )를 직접 넣어야 한다.
 # ===========================================================
 
-f = open(FILE_PATH, "w", encoding="utf-8")     # 파일 오픈
+f = open(FILE_PATH, "w", encoding="utf-8")     # 파일 오픈: 경로,모드,인코딩
 f.write("hello python\n")                       # 파일 쓰기
 f.write("안녕 파이썬\n")
 f.close()                                       # 반드시 닫아주기
@@ -45,7 +45,7 @@ f.close()                                       # 반드시 닫아주기
 #  - 실수로 close()를 빼먹는 것을 막아주므로 with문 사용을 권장
 # ===========================================================
 
-with open(FILE_PATH, "w", encoding="utf-8") as f:
+with open(FILE_PATH, "w", encoding="utf-8") as f: #자동으로 close()
     f.write("hello python2\n")
     f.write("안녕 파이썬2\n")
 
@@ -58,14 +58,14 @@ with open(FILE_PATH, "w", encoding="utf-8") as f:
 # ===========================================================
 
 with open(FILE_PATH, "r", encoding="utf-8") as f:
-    content = f.read()                  # 전체를 하나의 문자열로
+    content = f.read()                  # 전체를 하나의 문자열로 + 끝에 \n 가 있으면 줄 두번 뜀 (print의 \n와 중첩)
     print(content)
 
 with open(FILE_PATH, "r", encoding="utf-8") as f:
     lines = f.readlines()               # 한 줄씩 읽어 리스트에 담음 (각 줄 끝에 \n 포함)
     print(lines)
     for line in lines:
-        print(line)
+        print(line) # 각줄에 줄 바꿈이 있고 파이썬에서 print도 줄 바꿈을 내장하기에, 줄바꿈에 2번된 것 처럼 보임
 
 with open(FILE_PATH, "r", encoding="utf-8") as f:
     for line in f:                      # 파일 객체의 반복자 이용 (가장 많이 쓰임)

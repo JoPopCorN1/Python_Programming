@@ -9,7 +9,7 @@
 #  - from 패키지명.모듈명 import 함수명 (from 가져올 위치 import 가져올 대상)
 # ===========================================================
 
-from mypackage import mymath
+from mypackage import mymath # import mymath 면 mymath 출력, from mypackage // 면 mypackage.mymath 출력 => 어디를 배이스로 지정하냐에 따라 출력값이 달라짐
 from mypackage.mymath import PI,add
 
 print(mymath.PI)
@@ -24,7 +24,7 @@ print(add(30,40))
 
 import mypackage as m
 
-print(m.add(100,200))
+print(m.add(100,200)) #re export 사용 예시
 
 
 url = "https://httpbin.org/get"
@@ -33,7 +33,7 @@ url = "https://httpbin.org/get"
 from requests import api
 api.get(url)
 
-# re-export를 한 경우에는 세부 모듈 경로를 몰라도 됨
+# re-export를 한 경우에는 세부 모듈 경로를 몰라도 됨 => reexport를 하는 이유! + get은 reexport 되 있는 상태
 import requests
 reponse=requests.get(url)
 print(reponse.status_code)

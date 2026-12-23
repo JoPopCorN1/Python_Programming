@@ -24,7 +24,7 @@ print(a)
 s = "Python"
 print(list(s))
 
-print(list(range(10)))
+print(list(range(10))) # range로 바로 출력 가능
 
 # ===========================================================
 # 1. 리스트는 mutable하다. (변경 가능)
@@ -34,7 +34,7 @@ a[0] = 10
 print(a)
 print(id(a))
 a[-1] = "C"
-print(a)
+print(a) # 문자열과 다르게 여기 모든 a의 id는 같다!!
 
 # ===========================================================
 # 2. 리스트는 iterable하다. (반복 가능)
@@ -76,22 +76,24 @@ print(a)
 
 a = [3, 4, 1, 5, 2]
 print(len(a))  # 길이
-print(sum(a))  # 합계
-print(max(a))  # 최대값
-print(min(a))  # 최소값
-print(sorted(a))  # 정렬된 리스트 반환
+print(sum(a))  # 합계 !: 모든 요소가 숫자 일때
+print(max(a))  # 최대값 //
+print(min(a))  # 최소값 //
+print(sorted(a))  # 정렬된 리스트 반환 //
 print(id(a))
 b=sorted(a)
-print(id(b))
-print(sorted(a,reverse=True))  # 내림차순
+print(id(b)) # 다름
+print(sorted(a,reverse=True))  # 내림차순 + 기본은 오름차순
 
 # 리스트 합치기
-print(a+[10,20])
+b=a+[10,20]
+print(b)
 # print(a+10)
+print(id(a),id(b))
 
 # "+" 연산은 문자열과 동일하게 새로운 리스트 객체를 만듦
 # 원본을 바꾸려면 리스트 메소드 사용하기
-a.append([10,20])
+a.append([10,20]) # 통으로 들어감 => 2차원 리스트 꼴
 print(a)
 
 a.extend([10,20])

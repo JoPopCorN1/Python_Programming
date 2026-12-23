@@ -109,7 +109,7 @@ class Rectangle(Shape):
     def __init__(self,w,h):
         self.w=w
         self.h=h
-        super().__init__("사각형")
+        super().__init__("사각형") # 바로 super로 변수 정의 가능 or self.name으로 걍 해도 되긴 함
     def area(self):
         return self.w*self.h
 

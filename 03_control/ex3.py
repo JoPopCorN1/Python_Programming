@@ -19,13 +19,13 @@ for i in range(5,0,-1):
     print(i,end=" ")
 print()
 # 1~10 까지의 합
-# sum=0 변수 선언은 가능하나 충돌가능성 있으니 주의
+# sum=0 변수 선언은 가능하나 충돌가능성(sum 메소드 존재) 있으니 주의
 tot=0
 for i in range(1,11):
     tot+=i
 print(f"sum: {tot}")
 print(sum(range(1,11)))
-s="hi안녕12@@😊❤️💕👍🙌"
+s="hi안녕12@@😊❤️💕👍🙌" # => 파이썬은 유니코드 기반 !!: 빨간 단일 하트가 기본 모양 + 색 해서 2개의 길이 차지
 for c in s:
     print(c,end=" ")
 print()

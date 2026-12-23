@@ -17,7 +17,7 @@ print(a.lower())  # 소문자로 변환
 print(a.capitalize())  # 문자열의 첫 글자만 대문자로 변환
 print(a.title())  # 각 단어의 첫 글자만 대문자로 변환
 
-# 문자열의 공백문자 or 특정문자를 제거하는 문자열 메소드
+# 문자열의 공백문자 or 특정문자(\n,\t 등등)를 제거하는 문자열 메소드
 a = "\t  python  \n"
 print("[" + a + "]")
 print("[" + a.lstrip() + "]")  # 왼쪽 공백문자 제거
@@ -25,7 +25,9 @@ print("[" + a.rstrip() + "]")  # 오른쪽 공백문자 제거
 print("[" + a.strip() + "]")  # 양쪽 공백문자 제거
 
 a = "***python***"
-print(a.lstrip("*"))  # 왼쪽 특정문자 제거
+print(
+    a.lstrip("*")
+)  # 왼쪽 특정문자 제거   () => 공백 문자 ("특정 문자") => 그 문자 제거
 print(a.rstrip("*"))  # 오른쪽 특정문자 제거
 print(a.strip("*"))  # 양쪽 특정문자 제거
 
@@ -34,10 +36,10 @@ s = "Python is fun. I love Python."
 
 # 부분 문자열이 처음 등장하는 위치(인덱스)를 알려주는 문자열 메소드
 print(s.find("Python"))  # 인덱스 반환
-print(s.index("Python"))  # 인덱스 반환
+print(s.index("fun"))  # 인덱스 반환  단어 순서 X 각 글자 순서
 
 print(s.find("Java"))  # 인덱스 반환 ( 없으면 -1 )
-# print(s.index("Java"))            # 인덱스 반환 ( 없으면 error )
+# print(s.index("Java"))            # 인덱스 반환 ( 없으면 error )  index < find
 
 # 부분 문자열이 몇 번 나오는지 알려주는 문자열 메소드
 print(s.count("o"))  # 등장 횟수
@@ -50,24 +52,24 @@ print("Java" in s)  # 미포함(False)
 print(s.startswith("Python"))  # True
 
 # 특정 Suffix로 끝나고 있는지 알려주는 문자열 메소드
-print(s.endswith("Python"))  # False
+print(s.endswith("Python"))  # False / Python. => True
 
 # 이전 문자열을 새로운 문자열로 치환하는 문자열 메소드
-# 문제) replace는 원본 문자열을 바꿀까요? 새로운 문자열을 만들까요?
+# 문제) replace는 원본 문자열을 바꿀까요? 새로운 문자열을 만들까요? => 세로운 문자열을 만듬. 문자열은 immutable!
 print(s.replace("Python", "C"))  # 전체 치환
 print(s.replace("Python", "C", 1))  # 1개만 치환
 
 # 판별 문자열 메소드 (isXXX())
-print("123".isdigit())  # 숫자이면 True
-print("abc".isalpha())  # 알파벳이면 True
-print("abc123".isalnum())  # 알파벳 + 숫자이면 True
-print(" \t \n".isspace())  # 공백문자이면 True
-print("hello".islower())  # 소문자이면 True
-print("HELLO".isupper())  # 대문자이면 True
+print("123".isdigit())  # 숫자이면 True 모두
+print("abc".isalpha())  # 알파벳이면 True //
+print("abc123".isalnum())  # 알파벳 + 숫자이면 True / 둘중 하나만 있어도 됌
+print(" \t \n".isspace())  # 공백문자이면 True (모두)
+print("hello".islower())  # 소문자이면 True //
+print("HELLO".isupper())  # 대문자이면 True //
 
 # 구분자를 기준으로 문자열을 분리하는 문자열 메소드
 a = "apple,banana,kiwi"
-fruits = a.split(",")  # ","를 기준으로 분리 (기본값 공백)
+fruits = a.split(",")  # ","를 기준으로 분리 (기본값 공백) => 입력 때 이용 했었음 / 공백 문자 무시 안함
 print(fruits)  # 리스트가 만들어짐
 
 # Iterable(반복가능) 객체안의 문자열을 결합하는 문자열 메소드

@@ -7,6 +7,7 @@ print(a, type(a))
 # I'll be back
 print("I'll be back")
 print("I'll be back")
+# multistring에서는 모든 줄 바꿈이 적용되므로 특히 조심!!!!
 multiline = """
 Life is short
 You need Python
@@ -45,3 +46,5 @@ print(f"{num:,}")
 print(f"{num:15,d}")
 print(f"{num:<15,d}")
 print(f"{num:015,d}")
+ft = 1.2345
+print(f"{ft:0<15,.2f}") # 순서 중요:  {0} {(만약 처음을 기준으로 한다면: <) 자리 할당} {쉼표} {표현 자료형 (float의 경우, .intf로 자릿 수 지정 가능)}

@@ -36,7 +36,7 @@ print(*t)
 a,b,c,d=t
 print(a,b,c,d)
 
-a,*b,c=t
+a,*b,c=t # 확장 언패킹은 항상 list로 됌
 print(a,b,c)
 
 t2=(5,6)
@@ -70,7 +70,7 @@ print()
 
 # Generator는  순회가 끝나면 소진됨 -> 일회성
 for i in gen:
-    print(i,end=" ")
+    print(i,end=" ") #출력 안됨
 print()
 
 # List comprehension vs Generator
@@ -79,7 +79,7 @@ b=(i for i in range(1,11))
 print(a,b)
 
 print(sum(a),sum(a))
-print(sum(b),sum(b))
+print(sum(b),sum(b)) # generator 다씀
 
 # 1 ~ 10의 제곱수 튜플 만들기
 # ()는 튜플이 아니라 generator를 생성하는 generator 표현식임
